@@ -49,6 +49,14 @@ Open benchmark on 11,957 SEBI enforcement orders, plus a [HF dataset](https://hu
 </tr>
 </table>
 
+## Shipping models safely
+
+<a href="https://github.com/siddharthgaur1/ml-platform"><img src="https://raw.githubusercontent.com/siddharthgaur1/ml-platform/master/docs/demo/demo.gif" alt="Four model releases on Kubernetes: the healthy one is promoted, three broken ones are rolled back" width="100%"></a>
+
+**[ml-platform](https://github.com/siddharthgaur1/ml-platform)** releases a fraud model through Argo CD and an Argo Rollouts canary, gated on Prometheus metrics and score drift. In a [recorded CI run](https://github.com/siddharthgaur1/ml-platform/actions/runs/51132883346), a good model was promoted in 218 s with 0 of 6,750 requests failed, and three deliberately broken ones were rolled back in 80–104 s. Feature store, drift monitor and fraud scoring live in the same repo.
+
+**[OpenEval on Kubernetes](https://github.com/siddharthgaur1/openeval/tree/master/infra/k8s)** scales its workers with KEDA and joins API, queue and model call into one OpenTelemetry trace. CI deploys it to a real cluster and asserts on the results.
+
 ## Open source
 
 **4 merged, 6 under review** in other people's projects — [MLflow](https://github.com/mlflow/mlflow/pull/25713) (a Windows checkout shipped a wheel with zero Python files), [Great Expectations](https://github.com/fivetran/great_expectations/pull/12168) [×2](https://github.com/fivetran/great_expectations/pull/12169) (undefined SQLite stddev, mypy coverage), [pdfplumber](https://github.com/jsvine/pdfplumber/pull/1386) (blank exception messages). Under review: a [`DenseGATv2Conv`](https://github.com/pyg-team/pytorch_geometric/pull/10755) layer for PyTorch Geometric, a [pdfplumber cache fix](https://github.com/jsvine/pdfplumber/pull/1397) (105 MB → 4.8 MB on a 65-page PDF), and [four more](https://github.com/pulls?q=is%3Apr+is%3Aopen+author%3Asiddharthgaur1+-user%3Asiddharthgaur1).
@@ -62,14 +70,13 @@ Plus bugs found by probing libraries I use, reported with a reproduction: [langg
 - **[recruit-voice-agent](https://github.com/siddharthgaur1/recruit-voice-agent)** — the results doc separates fill rate from accuracy, names the latency target it **missed**, and labels every unrun measurement as unrun.
 
 <details>
-<summary><b>10 more projects</b> — eval tooling, RAG, knowledge graphs, ML platforms, causal inference, MCP</summary>
+<summary><b>9 more projects</b> — eval tooling, RAG, knowledge graphs, causal inference, MCP</summary>
 
 | Project | What it does |
 |---|---|
 | **[llm-regressor](https://github.com/siddharthgaur1/llm-regressor)** | Regression testing for prompt and model changes; a reusable Action gates a PR in five lines. 100% branch coverage, ~2s, no API key |
 | **[querypilot-v2](https://github.com/siddharthgaur1/querypilot-v2)** | English → SQL with schema-aware RAG. Write-safety is `PRAGMA query_only` plus an authorizer at the DB layer, so an injection that beats every earlier check still can't write |
 | **[corpgraph-rag](https://github.com/siddharthgaur1/corpgraph-rag)** | Indian corporate network in Neo4j — GraphRAG question answering plus a GATv2 link predictor for relationships the filings don't state |
-| **[ml-platform](https://github.com/siddharthgaur1/ml-platform)** | Feature store, drift monitor and real-time fraud scoring merged so the train/serve seams are real imports, not duck-typed adapters. 113 tests |
 | **[autonomous-data-scientist](https://github.com/siddharthgaur1/autonomous-data-scientist)** | A CSV and *"predict churn"* → 11 agents clean, tune, evaluate and report. Generated pandas runs through an AST whitelist into a locked-down subprocess |
 | **[causal-lens](https://github.com/siddharthgaur1/causal-lens)** | A/B testing (frequentist + Bayesian + CUPED), difference-in-differences, synthetic control, uplift modelling |
 | **[indian-markets-mcp](https://github.com/siddharthgaur1/indian-markets-mcp)** | MCP server, 8 tools, official sources only. Resolves the latest trading day against IST, so a UTC host doesn't report yesterday's close |
@@ -83,7 +90,7 @@ Plus bugs found by probing libraries I use, reported with a reproduction: [langg
 
 ## Stack
 
-`Python` · `PyTorch` · `PyTorch Geometric` · `LangGraph` · `scikit-learn` · `XGBoost` · `FastAPI` · `Neo4j` · `PostgreSQL` · `Redis` · `Kafka` · `ChromaDB` · `Docker` · `GitHub Actions`
+`Python` · `PyTorch` · `PyTorch Geometric` · `LangGraph` · `scikit-learn` · `XGBoost` · `FastAPI` · `Neo4j` · `PostgreSQL` · `Redis` · `Kafka` · `ChromaDB` · `Docker` · `Kubernetes` · `Terraform` · `Argo CD` · `Prometheus` · `OpenTelemetry` · `GitHub Actions`
 
 <p align="center">
   <picture>
