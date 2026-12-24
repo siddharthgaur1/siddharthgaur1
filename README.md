@@ -58,10 +58,11 @@ I publish the results that went against me too.
 [All open pull requests](https://github.com/pulls?q=is%3Apr+is%3Aopen+author%3Asiddharthgaur1+-user%3Asiddharthgaur1). I also report bugs with a reproduction: [langgraph #8672](https://github.com/langchain-ai/langgraph/issues/8672), [chroma #7735](https://github.com/chroma-core/chroma/issues/7735).
 
 <details>
-<summary><b>10 more projects</b> — research agents, eval tooling, RAG, knowledge graphs, causal inference, MCP</summary>
+<summary><b>11 more projects</b> — agent reliability, research agents, eval tooling, RAG, knowledge graphs, causal inference, MCP</summary>
 
 | Project | What it does |
 |---|---|
+| **[crash-resume-bench](https://github.com/siddharthgaur1/crash-resume-bench)** | Kills an AI agent mid-run, resumes it and counts repeated payments. All eight setups charged twice when killed right after the charge; only an idempotency key prevented it |
 | **[DeepResearch](https://github.com/siddharthgaur1/deepresearch)** | Nine LangGraph agents plan, search in parallel, cross-check every claim against ≥2 sources and return a cited report. Crash-resumes on another worker; runs on Ollama for $0 |
 | **[llm-regressor](https://github.com/siddharthgaur1/llm-regressor)** | Regression testing for prompt and model changes; a reusable Action gates a PR in five lines. 100% branch coverage, ~2s, no API key |
 | **[querypilot-v2](https://github.com/siddharthgaur1/querypilot-v2)** | English → SQL with schema-aware RAG, shown as the model writes it. Write-safety is `PRAGMA query_only` plus an authorizer at the DB layer, so an injection that beats every earlier check still can't write |
