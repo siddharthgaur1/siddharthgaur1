@@ -187,3 +187,115 @@ for name, fn in (("hero", hero), ("rule", rule)):
         path = OUT / ("%s-%s.svg" % (name, suffix))
         path.write_text(fn(palette), encoding="utf-8")
         print("wrote", path.name, path.stat().st_size, "bytes")
+
+
+# --- project cards -----------------------------------------------------
+# One result per card, at a size that is still readable on a phone. Bars are
+# drawn at their final length and only grow in, so a viewer without animation
+# sees the same picture.
+CW, CH = 840, 440
+SCALE_W = 310  # the longest bar
+
+
+def grow(length, begin):
+    return ('<animate attributeName="width" from="0" to="%.1f" dur="0.9s" begin="%.2fs" '
+            'fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.7 0.2 1"/>' % (length, begin))
+
+
+def card(p, title, tagline, alt, body, foot):
+    text = "font-family=\"%s\"" % FAM
+    return "\n".join([
+        '<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d" '
+        'role="img" aria-label="%s">' % (CW, CH, CW, CH, alt),
+        '<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%%" stop-color="%s"/>'
+        '<stop offset="100%%" stop-color="%s"/></linearGradient></defs>' % (p["bg0"], p["bg1"]),
+        '<rect x="1" y="1" width="%d" height="%d" rx="18" fill="url(#bg)" stroke="%s" stroke-width="2"/>'
+        % (CW - 2, CH - 2, p["edge"]),
+        '<rect x="44" y="44" width="6" height="70" rx="3" fill="%s"/>' % p["amber"],
+        '<text x="68" y="76" %s font-size="38" font-weight="700" fill="%s">%s</text>' % (text, p["name"], title),
+        '<text x="68" y="112" %s font-size="25" fill="%s">%s</text>' % (text, p["role"], tagline),
+        *body,
+        '<text x="44" y="404" %s font-size="24" fill="%s">%s</text>' % (text, p["role"], foot),
+        '</svg>'])
+
+
+def bars(p, rows, top=156, step=52, label_w=210):
+    """rows: (label, share of the full bar, value text, colour key)"""
+    out = []
+    for i, (label, share, value, colour) in enumerate(rows):
+        y = top + i * step
+        length = max(share * SCALE_W, 4)
+        out += [
+            '<text x="44" y="%d" font-family="%s" font-size="25" fill="%s">%s</text>' % (y + 25, FAM, p["name"], label),
+            '<rect x="%d" y="%d" width="%d" height="32" rx="6" fill="%s"/>' % (44 + label_w, y, SCALE_W, p["track"]),
+            '<rect x="%d" y="%d" width="%.1f" height="32" rx="6" fill="%s">%s</rect>'
+            % (44 + label_w, y, length, p[colour], grow(length, 0.3 + 0.15 * i)),
+            '<text x="%d" y="%d" font-family="%s" font-size="25" font-weight="600" fill="%s">%s</text>'
+            % (44 + label_w + SCALE_W + 18, y + 25, FAM, p[colour], value),
+        ]
+    return out
+
+
+def openeval(p):
+    steps = [("trace", "every LLM call"), ("score", "24 evaluators"), ("gate", "fail the build")]
+    body = []
+    for i, (name, detail) in enumerate(steps):
+        x = 44 + i * 260
+        colour = p["amber"] if name == "gate" else p["teal"]
+        body += [
+            '<rect x="%d" y="172" width="232" height="150" rx="14" fill="%s"/>' % (x, p["track"]),
+            '<text x="%d" y="240" text-anchor="middle" font-family="%s" font-size="36" font-weight="700" fill="%s">%s</text>'
+            % (x + 116, MONO, colour, name),
+            '<text x="%d" y="284" text-anchor="middle" font-family="%s" font-size="25" fill="%s">%s</text>'
+            % (x + 116, FAM, p["name"], detail),
+        ]
+        if i:
+            body.append('<path d="M%d 239 l10 8 l-10 8" fill="none" stroke="%s" stroke-width="3.5" stroke-linecap="round"/>'
+                        % (x - 19, p["role"]))
+    return card(p, "OpenEval", "Self-hosted evaluation for LLM apps",
+                "OpenEval: trace every LLM call, score it with 24 evaluators, and fail the build on a regression",
+                body, "One docker compose up, or Kubernetes. Live demo.")
+
+
+def ml_platform(p):
+    # docs/RELEASES.md in ml-platform, the recorded CI run
+    slowest = 218
+    rows = [("healthy", 218 / slowest, "promoted in 218 s", "teal"), ("wrong scores", 80 / slowest, "back in 80 s", "amber"),
+            ("all errors", 104 / slowest, "back in 104 s", "amber"), ("too slow", 104 / slowest, "back in 104 s", "amber")]
+    return card(p, "ml-platform", "Bad model releases undo themselves",
+                "ml-platform: a healthy release is promoted; three broken ones are rolled back in 80 to 104 seconds",
+                bars(p, rows), "Healthy release: 0 of 6,750 requests failed.")
+
+
+def incident(p):
+    # the table at the top of the k8s-incident-bench README
+    rows = [("rules script", 15 / 16, "15 of 16", "teal"), ("gemma3 4B", 4 / 16, "4 of 16", "amber"),
+            ("qwen2.5 7B", 1 / 6, "1 of 6", "amber"), ("llama3.2 3B", 0, "0 of 14", "amber"),
+            ("phi4-mini 3.8B", 0, "0 of 7", "amber")]
+    return card(p, "k8s-incident-bench", "Can a small LLM do on-call? Not yet.",
+                "k8s-incident-bench: root causes found. Rules script 15 of 16, gemma3 4B 4 of 16, "
+                "qwen2.5 7B 1 of 6, llama3.2 3B 0 of 14, phi4-mini 3.8B 0 of 7",
+                bars(p, rows, top=146, step=44), "Root causes found, real Kubernetes faults.")
+
+
+def indic(p):
+    length = 752 * 0.486
+    body = [
+        '<text x="44" y="246" font-family="%s" font-size="92" font-weight="700" fill="%s">48.6%%</text>' % (FAM, p["amber"]),
+        '<text x="372" y="204" font-family="%s" font-size="26" fill="%s">of orders: the first amount is</text>' % (FAM, p["name"]),
+        '<text x="372" y="240" font-family="%s" font-size="26" fill="%s">not the operative paragraph\'s</text>' % (FAM, p["name"]),
+        '<rect x="44" y="290" width="752" height="32" rx="6" fill="%s"/>' % p["track"],
+        '<rect x="44" y="290" width="%.1f" height="32" rx="6" fill="%s">%s</rect>' % (length, p["amber"], grow(length, 0.3)),
+    ]
+    return card(p, "indic-reg-bench", "Can a model read Indian regulation?",
+                "indic-reg-bench: in 48.6% of comparable orders the first amount differs from the one in the "
+                "regex-located operative paragraph",
+                body, "11,957 SEBI orders listed. Open dataset.")
+
+
+for name, fn in (("openeval", openeval), ("ml-platform", ml_platform), ("k8s-incident-bench", incident),
+                 ("indic-reg-bench", indic)):
+    for suffix, palette in (("dark", DARK), ("light", LIGHT)):
+        path = OUT / ("card-%s-%s.svg" % (name, suffix))
+        path.write_text(fn(palette), encoding="utf-8")
+        print("wrote", path.name, path.stat().st_size, "bytes")

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="440" viewBox="0 0 840 440" role="img" aria-label="ml-platform: a healthy release is promoted; three broken ones are rolled back in 80 to 104 seconds">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#080C14"/><stop offset="100%" stop-color="#05080E"/></linearGradient></defs>
+<rect x="1" y="1" width="838" height="438" rx="18" fill="url(#bg)" stroke="#22304A" stroke-width="2"/>
+<rect x="44" y="44" width="6" height="70" rx="3" fill="#FFB627"/>
+<text x="68" y="76" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="38" font-weight="700" fill="#F1F5F9">ml-platform</text>
+<text x="68" y="112" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" fill="#94A3B8">Bad model releases undo themselves</text>
+<text x="44" y="181" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" fill="#F1F5F9">healthy</text>
+<rect x="254" y="156" width="310" height="32" rx="6" fill="#1A2438"/>
+<rect x="254" y="156" width="310.0" height="32" rx="6" fill="#2DD4BF"><animate attributeName="width" from="0" to="310.0" dur="0.9s" begin="0.30s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.7 0.2 1"/></rect>
+<text x="582" y="181" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" font-weight="600" fill="#2DD4BF">promoted in 218 s</text>
+<text x="44" y="233" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" fill="#F1F5F9">wrong scores</text>
+<rect x="254" y="208" width="310" height="32" rx="6" fill="#1A2438"/>
+<rect x="254" y="208" width="113.8" height="32" rx="6" fill="#FFB627"><animate attributeName="width" from="0" to="113.8" dur="0.9s" begin="0.45s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.7 0.2 1"/></rect>
+<text x="582" y="233" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" font-weight="600" fill="#FFB627">back in 80 s</text>
+<text x="44" y="285" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" fill="#F1F5F9">all errors</text>
+<rect x="254" y="260" width="310" height="32" rx="6" fill="#1A2438"/>
+<rect x="254" y="260" width="147.9" height="32" rx="6" fill="#FFB627"><animate attributeName="width" from="0" to="147.9" dur="0.9s" begin="0.60s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.7 0.2 1"/></rect>
+<text x="582" y="285" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" font-weight="600" fill="#FFB627">back in 104 s</text>
+<text x="44" y="337" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" fill="#F1F5F9">too slow</text>
+<rect x="254" y="312" width="310" height="32" rx="6" fill="#1A2438"/>
+<rect x="254" y="312" width="147.9" height="32" rx="6" fill="#FFB627"><animate attributeName="width" from="0" to="147.9" dur="0.9s" begin="0.75s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.7 0.2 1"/></rect>
+<text x="582" y="337" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" font-weight="600" fill="#FFB627">back in 104 s</text>
+<text x="44" y="404" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="24" fill="#94A3B8">Healthy release: 0 of 6,750 requests failed.</text>
+</svg>
