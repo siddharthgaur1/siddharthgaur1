@@ -14,140 +14,78 @@ SVG served through raw.githubusercontent is the only real motion available
 import math
 import pathlib
 
+from wordmarks import FIRST, NAME, SECOND
+
 OUT = pathlib.Path(__file__).parent
 
 # --- palette -----------------------------------------------------------
-# Deliberately not the black/blue/purple/pink gradient every other AI
-# profile uses: ink + amber signal + teal, which reads instrument panel.
+# The portfolio's tokens (src/styles/tokens.css): near-black, teal, and one amber
+# spark. Teal marks the result to look at; the rest of a chart stays quiet.
 DARK = dict(
-    bg0="#080C14", bg1="#05080E", edge="#22304A",
-    node="#94A3B8", node_core="#E2E8F0",
-    amber="#FFB627", teal="#2DD4BF",
-    name="#F1F5F9", role="#94A3B8", meta="#5A6B85", frame="#141C2B",
-    track="#1A2438", halo="0.16",
+    bg="#07090C", edge="#1E2A2B", name="#EEF2F0", role="#94A3A0",
+    amber="#FBBF24", teal="#5EEAD4", deep="#0F766E", quiet="#4F6361", track="#141C1F",
 )
 LIGHT = dict(
     # Tinted rather than pure white: on GitHub's white README background a
     # #FFFFFF card has no edge at all and the whole hero reads as washed out.
-    bg0="#F7F9FC", bg1="#EAEFF6", edge="#A9BACE",
-    node="#475569", node_core="#0F172A",
-    amber="#B45309", teal="#0D7D72",
-    name="#0B1220", role="#475569", meta="#64748B", frame="#CBD5E1",
-    track="#DDE4EE", halo="0.07",
+    bg="#F3F7F6", edge="#C9D6D3", name="#0B1413", role="#4A5B58",
+    amber="#B45309", teal="#0D7D72", deep="#5AA79E", quiet="#93A8A4", track="#DFE8E6",
 )
-
-# --- graph geometry ----------------------------------------------------
-# A small message-passing graph. Positions are hand-placed rather than
-# random so the silhouette is stable and never collides with the type.
-NODES = [
-    (78, 96), (150, 52), (150, 148), (222, 96),
-    (222, 196), (296, 56), (296, 148), (368, 104),
-    (110, 210), (368, 196), (44, 150), (296, 240),
-]
-EDGES = [
-    (0, 1), (0, 2), (1, 3), (2, 3), (2, 4), (3, 5), (3, 6),
-    (5, 7), (6, 7), (4, 6), (8, 2), (8, 4), (10, 0), (10, 8),
-    (7, 9), (6, 9), (4, 11), (11, 9),
-]
-# Edges that carry a travelling pulse: (edge index, delay seconds, colour key)
-PULSES = [(2, 0.0, "amber"), (6, 0.9, "teal"), (13, 1.7, "amber"),
-          (14, 2.4, "teal"), (10, 3.1, "amber"), (17, 3.8, "teal")]
 
 FAM = "'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif"
 MONO = "'SFMono-Regular',ui-monospace,'Cascadia Mono',Consolas,monospace"
 
 
-TAGLINE = ("I build AI systems,", "then measure whether they work.")
+# --- header ------------------------------------------------------------
+def outlined(word, x, y, size, colour):
+    path, _ = word
+    return '<path transform="translate(%s %s) scale(%.4f)" fill="%s" d="%s"/>' % (x, y, size / 1000, colour, path)
+
+
+def lattice(p, cx, cy, scale):
+    """The portfolio's hero form: layered sheets of points in perspective, with a signal passing through the layers."""
+    layers, rows, cols = 5, 9, 9
+    dots = [[] for _ in range(layers)]
+    for k in range(layers):
+        for i in range(rows):
+            for j in range(cols):
+                x, y, z = (k - 2) * 1.15, (i - 4) * 0.34, (j - 4) * 0.34
+                y += 0.09 * math.sin(j * 0.9 + k) + 0.06 * math.cos(i * 1.1 + k * 0.7)
+                a, b = 0.72, 0.32  # turn, then tilt
+                x, z = x * math.cos(a) + z * math.sin(a), -x * math.sin(a) + z * math.cos(a)
+                y, z = y * math.cos(b) - z * math.sin(b), y * math.sin(b) + z * math.cos(b)
+                f = 7 / (7 - z)
+                near = min(1, max(0, (z + 2.6) / 5.2))
+                dots[k].append((cx + x * f * scale, cy + y * f * scale, 0.9 + 2.1 * near, 0.25 + 0.75 * near))
+    out = []
+    for k, layer in enumerate(dots):
+        # each sheet brightens in turn; without animation all of them sit at the base level
+        out.append('<g fill="%s" opacity="0.62"><animate attributeName="opacity" values="0.62;1;0.62;0.62" '
+                   'keyTimes="0;0.12;0.36;1" dur="5s" begin="%.1fs" repeatCount="indefinite"/>' % (p["teal"], k * 0.5))
+        out += ['<circle cx="%.1f" cy="%.1f" r="%.1f" opacity="%.2f"/>' % d for d in layer]
+        out.append("</g>")
+    return out
 
 
 def hero(p, small=False):
     # On a phone the wide header shrinks to a third, so it gets its own layout.
-    W, H = (800, 560) if small else (1200, 400)
-    o = []
-    a = o.append
-    a('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" '
-      'viewBox="0 0 %d %d" role="img" '
-      'aria-label="Siddharth Gaur, AI/ML Engineer. I build AI systems, then measure '
-      'whether they work. Mumbai or remote, open to AI/ML roles.">'
-      % (W, H, W, H))
-
-    a('<defs>')
-    a('<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">'
-      '<stop offset="0%%" stop-color="%s"/>'
-      '<stop offset="100%%" stop-color="%s"/></linearGradient>' % (p["bg0"], p["bg1"]))
-    a('<radialGradient id="halo" cx="50%%" cy="50%%" r="50%%">'
-      '<stop offset="0%%" stop-color="%s" stop-opacity="%s"/>'
-      '<stop offset="100%%" stop-color="%s" stop-opacity="0"/></radialGradient>'
-      % (p["amber"], p["halo"], p["amber"]))
-    for i, (ei, _, _) in enumerate(PULSES):
-        s, e = EDGES[ei]
-        x1, y1 = NODES[s]
-        x2, y2 = NODES[e]
-        a('<path id="p%d" d="M%s,%s L%s,%s" fill="none"/>' % (i, x1, y1, x2, y2))
-    a('</defs>')
-
-    a('<rect width="%d" height="%d" fill="url(#bg)" rx="10"/>' % (W, H))
-    a('<rect x="0.5" y="0.5" width="%d" height="%d" fill="none" stroke="%s" '
-      'stroke-width="1" rx="10"/>' % (W - 1, H - 1, p["frame"]))
-
-    a('<g transform="%s">' % ("translate(400,-6) scale(1.02)" if small else "translate(752,46) scale(1.06)"))
-    a('<circle cx="222" cy="130" r="185" fill="url(#halo)"/>')
-
-    # edges draw themselves in
-    for ei, (s, e) in enumerate(EDGES):
-        x1, y1 = NODES[s]
-        x2, y2 = NODES[e]
-        ln = math.hypot(x2 - x1, y2 - y1)
-        a('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="1.1" '
-          'stroke-linecap="round" stroke-dasharray="%.1f" stroke-dashoffset="%.1f">'
-          '<animate attributeName="stroke-dashoffset" from="%.1f" to="0" dur="1.1s" '
-          'begin="%.2fs" fill="freeze"/></line>'
-          % (x1, y1, x2, y2, p["edge"], ln, ln, ln, 0.05 * ei))
-
-    # nodes: a slow breathing halo, then the core fades up
-    for ni, (x, y) in enumerate(NODES):
-        d = (ni % 6) * 0.62
-        a('<circle cx="%s" cy="%s" r="7" fill="%s" opacity="0.12">'
-          '<animate attributeName="r" values="7;11;7" dur="3.8s" begin="%.2fs" '
-          'repeatCount="indefinite"/>'
-          '<animate attributeName="opacity" values="0.12;0.03;0.12" dur="3.8s" '
-          'begin="%.2fs" repeatCount="indefinite"/></circle>' % (x, y, p["node"], d, d))
-        a('<circle cx="%s" cy="%s" r="3.4" fill="%s" opacity="0">'
-          '<animate attributeName="opacity" values="0;0.95" dur="0.5s" begin="%.2fs" '
-          'fill="freeze"/></circle>' % (x, y, p["node_core"], 0.05 * ni))
-
-    # message passing: a pulse rides each chosen edge, forever
-    for i, (ei, delay, colour) in enumerate(PULSES):
-        c = p[colour]
-        begin = 1.0 + delay
-        a('<circle r="7" fill="%s" opacity="0">'
-          '<set attributeName="opacity" to="0.18" begin="%.2fs"/>'
-          '<animateMotion dur="1.9s" begin="%.2fs" repeatCount="indefinite">'
-          '<mpath href="#p%d"/></animateMotion></circle>' % (c, begin, begin, i))
-        a('<circle r="3.6" fill="%s" opacity="0">'
-          '<animateMotion dur="1.9s" begin="%.2fs" repeatCount="indefinite">'
-          '<mpath href="#p%d"/></animateMotion>'
-          '<animate attributeName="opacity" values="0;1;1;0" dur="1.9s" begin="%.2fs" '
-          'repeatCount="indefinite"/></circle>' % (c, begin, i, begin))
-    a('</g>')
-
-    # --- type ------------------------------------------------------------
-    x, name_y, name_size = (48, 318, 76) if small else (64, 142, 78)
-    a('<g font-family="%s">' % FAM)
-    a('<text x="%d" y="%d" fill="%s" font-size="%d" font-weight="700" letter-spacing="-1">'
-      'Siddharth Gaur</text>' % (x - 3, name_y, p["name"], name_size))
-    a('<rect x="%d" y="%d" width="118" height="5" rx="2.5" fill="%s">'
-      '<animate attributeName="width" from="0" to="118" dur="0.8s" begin="0.4s" fill="freeze"/></rect>'
-      % (x, name_y + 26, p["amber"]))
-    for i, line in enumerate(TAGLINE):
-        a('<text x="%d" y="%d" fill="%s" font-size="36" font-weight="500">%s</text>'
-          % (x, name_y + 86 + 46 * i, p["name"], line))
-    a('<text x="%d" y="%d" fill="%s" font-size="%d">AI / ML Engineer  ·  Mumbai or remote</text>'
-      % (x, name_y + 190, p["role"], 30 if small else 26))
-    a('</g>')
-
-    a('</svg>')
-    return "\n".join(o)
+    W, H = (800, 620) if small else (1200, 400)
+    if small:
+        x, model, name, line, role = 44, (400, 172, 56), (398, 94), (472, 43), (584, 28)
+    else:
+        x, model, name, line, role = 56, (955, 200, 66), (150, 84), (226, 35), (340, 24)
+    return "\n".join([
+        '<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d" role="img" '
+        'aria-label="Siddharth Gaur, AI/ML Engineer. I build AI systems, then measure whether they work. '
+        'Mumbai or remote, open to AI/ML roles.">' % (W, H, W, H),
+        '<rect x="0.5" y="0.5" width="%d" height="%d" rx="14" fill="%s" stroke="%s"/>' % (W - 1, H - 1, p["bg"], p["edge"]),
+        *lattice(p, *model),
+        outlined(NAME, x - 5, name[0], name[1], p["name"]),
+        outlined(FIRST, x - 2, line[0], line[1], p["name"]),
+        outlined(SECOND, x - 2, line[0] + line[1] * 1.28, line[1], p["teal"]),
+        '<text x="%d" y="%d" font-family="%s" font-size="%d" fill="%s">AI / ML engineer, Mumbai or remote</text>'
+        % (x, role[0], FAM, role[1], p["role"]),
+        "</svg>"])
 
 
 # --- divider -----------------------------------------------------------
@@ -178,7 +116,7 @@ for name, fn in (("hero", hero), ("hero-phone", lambda p: hero(p, small=True)), 
 # drawn at their final length and only grow in, so a viewer without animation
 # sees the same picture.
 CW, CH = 840, 440
-SCALE_W = 310  # the longest bar
+SCALE_W = 290  # the longest bar
 
 
 def grow(length, begin):
@@ -191,13 +129,10 @@ def card(p, title, tagline, alt, body, foot):
     return "\n".join([
         '<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d" '
         'role="img" aria-label="%s">' % (CW, CH, CW, CH, alt),
-        '<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%%" stop-color="%s"/>'
-        '<stop offset="100%%" stop-color="%s"/></linearGradient></defs>' % (p["bg0"], p["bg1"]),
-        '<rect x="1" y="1" width="%d" height="%d" rx="18" fill="url(#bg)" stroke="%s" stroke-width="2"/>'
-        % (CW - 2, CH - 2, p["edge"]),
-        '<rect x="44" y="44" width="6" height="70" rx="3" fill="%s"/>' % p["amber"],
-        '<text x="68" y="76" %s font-size="38" font-weight="700" fill="%s">%s</text>' % (text, p["name"], title),
-        '<text x="68" y="112" %s font-size="25" fill="%s">%s</text>' % (text, p["role"], tagline),
+        '<rect x="1" y="1" width="%d" height="%d" rx="18" fill="%s" stroke="%s" stroke-width="2"/>'
+        % (CW - 2, CH - 2, p["bg"], p["edge"]),
+        '<text x="44" y="76" %s font-size="40" font-weight="600" fill="%s">%s</text>' % (text, p["name"], title),
+        '<text x="44" y="114" %s font-size="25" fill="%s">%s</text>' % (text, p["role"], tagline),
         *body,
         '<text x="44" y="404" %s font-size="24" fill="%s">%s</text>' % (text, p["role"], foot),
         '</svg>'])
@@ -244,8 +179,8 @@ def openeval(p):
 def ml_platform(p):
     # docs/RELEASES.md in ml-platform, the recorded CI run
     slowest = 218
-    rows = [("healthy", 218 / slowest, "promoted in 218 s", "teal"), ("wrong scores", 80 / slowest, "back in 80 s", "amber"),
-            ("all errors", 104 / slowest, "back in 104 s", "amber"), ("too slow", 104 / slowest, "back in 104 s", "amber")]
+    rows = [("healthy", 218 / slowest, "promoted in 218 s", "teal"), ("wrong scores", 80 / slowest, "back in 80 s", "quiet"),
+            ("all errors", 104 / slowest, "back in 104 s", "quiet"), ("too slow", 104 / slowest, "back in 104 s", "quiet")]
     return card(p, "ml-platform", "Bad model releases undo themselves",
                 "ml-platform: a healthy release is promoted; three broken ones are rolled back in 80 to 104 seconds",
                 bars(p, rows), "Healthy release: 0 of 6,750 requests failed.")
@@ -253,9 +188,9 @@ def ml_platform(p):
 
 def incident(p):
     # the table at the top of the k8s-incident-bench README
-    rows = [("rules script", 128 / 129, "128 of 129", "teal"), ("ministral-3 3B", 8 / 18, "8 of 18", "amber"),
-            ("qwen2.5 3B", 5 / 23, "5 of 23", "amber"), ("granite4 tiny", 3 / 27, "3 of 27", "amber"),
-            ("llama3.2 3B", 0, "0 of 14", "amber")]
+    rows = [("rules script", 128 / 129, "128 of 129", "teal"), ("ministral-3 3B", 8 / 18, "8 of 18", "quiet"),
+            ("qwen2.5 3B", 5 / 23, "5 of 23", "quiet"), ("granite4 tiny", 3 / 27, "3 of 27", "quiet"),
+            ("llama3.2 3B", 0, "0 of 14", "quiet")]
     return card(p, "k8s-incident-bench", "Can a small LLM do on-call? Not yet.",
                 "k8s-incident-bench: root causes found. Rules script 128 of 129, ministral-3 3B 8 of 18, "
                 "qwen2.5 3B 5 of 23, granite4 tiny 3 of 27, llama3.2 3B 0 of 14",
@@ -277,10 +212,20 @@ def indic(p):
                 body, "567 of 1,166 comparable SEBI orders.")
 
 
+def crash(p):
+    # the main table of the crash-resume-bench README: runs of 20 that charged twice, no idempotency key
+    rows = [("After the call", 1.0, "8 of 8 setups", "amber"), ("Next step", 5 / 8, "5 of 8", "quiet"),
+            ("Before the call", 3 / 8, "3 of 8", "quiet"), ("With a business key", 0, "0 of 8", "teal")]
+    return card(p, "crash-resume-bench", "Kill an agent, resume it: does it pay twice?",
+                "crash-resume-bench: setups that repeated a side effect, by crash point. After the call 8 of 8, next step "
+                "5 of 8, before the call 3 of 8, with a business idempotency key 0 of 8",
+                bars(p, rows, label_w=250), "Agent setups that repeated a side effect. 20 runs each.")
+
+
 def elliptic(p):
     # mean illicit-F1 over 4 seeds, from the elliptic-gatv2-aml README
-    rows = [("Random Forest", 0.813, "0.81", "teal"), ("MLP", 0.448, "0.45", "amber"),
-            ("GCN", 0.234, "0.23", "amber"), ("my GATv2", 0.213, "0.21", "amber")]
+    rows = [("Random Forest", 0.813, "0.81", "teal"), ("MLP", 0.448, "0.45", "quiet"),
+            ("GCN", 0.234, "0.23", "quiet"), ("my GATv2", 0.213, "0.21", "quiet")]
     return card(p, "elliptic-gatv2-aml", "My graph model lost to a Random Forest",
                 "elliptic-gatv2-aml: illicit-F1. Random Forest 0.81, MLP 0.45, GCN 0.23, my GATv2 0.21",
                 bars(p, rows), "Finding illicit Bitcoin payments, F1, 4 seeds.")
@@ -288,7 +233,7 @@ def elliptic(p):
 
 def injection(p):
     # the before/after table in the query-injection-bench README; bars are out of 100%
-    rows = [("no guard", 1.0, "100%", "amber"), ("my guard", 0.221, "22%", "amber"),
+    rows = [("no guard", 1.0, "100%", "quiet"), ("my guard", 0.221, "22%", "quiet"),
             ("after the fix", 0.130, "13%", "teal")]
     return card(p, "query-injection-bench", "I broke my own guard, then fixed it",
                 "query-injection-bench: attacks that got through. No guard 100%, my guard 22%, after the fix 13%",
@@ -301,7 +246,7 @@ def button(p, label, width):
             'aria-label="%s"><rect x="1" y="1" width="%d" height="38" rx="19" fill="%s" stroke="%s" '
             'stroke-width="1.5"/><circle cx="22" cy="20" r="4" fill="%s"/><text x="36" y="25.5" font-family="%s" '
             'font-size="16" font-weight="600" fill="%s">%s</text></svg>'
-            % (width, width, label, width - 2, p["bg0"], p["edge"], p["amber"], FAM, p["name"], label))
+            % (width, width, label, width - 2, p["bg"], p["edge"], p["teal"], FAM, p["name"], label))
 
 
 for label, width in (("Portfolio", 124), ("LinkedIn", 120), ("Email", 98)):
@@ -309,7 +254,7 @@ for label, width in (("Portfolio", 124), ("LinkedIn", 120), ("Email", 98)):
         path = OUT / ("button-%s-%s.svg" % (label.lower(), suffix))
         path.write_text(button(palette, label, width), encoding="utf-8")
 
-for name, fn in (("elliptic-gatv2-aml", elliptic), ("query-injection-bench", injection), ("openeval", openeval), ("ml-platform", ml_platform), ("k8s-incident-bench", incident),
+for name, fn in (("elliptic-gatv2-aml", elliptic), ("query-injection-bench", injection), ("openeval", openeval), ("ml-platform", ml_platform), ("k8s-incident-bench", incident), ("crash-resume-bench", crash),
                  ("indic-reg-bench", indic)):
     for suffix, palette in (("dark", DARK), ("light", LIGHT)):
         path = OUT / ("card-%s-%s.svg" % (name, suffix))
