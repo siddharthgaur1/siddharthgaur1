@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="Siddharth Gaur, AI/ML Engineer. Graph neural networks, LLM agents, retrieval systems. Mumbai or remote, open to AI-ML roles.">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-label="Siddharth Gaur, AI/ML Engineer. I build AI systems, then measure whether they work. Mumbai or remote, open to AI/ML roles.">
 <defs>
 <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F7F9FC"/><stop offset="100%" stop-color="#EAEFF6"/></linearGradient>
 <radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#B45309" stop-opacity="0.07"/><stop offset="100%" stop-color="#B45309" stop-opacity="0"/></radialGradient>
@@ -9,9 +9,9 @@
 <path id="p4" d="M110,210 L150,148" fill="none"/>
 <path id="p5" d="M296,240 L368,196" fill="none"/>
 </defs>
-<rect width="1200" height="320" fill="url(#bg)" rx="10"/>
-<rect x="0.5" y="0.5" width="1199" height="319" fill="none" stroke="#CBD5E1" stroke-width="1" rx="10"/>
-<g transform="translate(38,34)">
+<rect width="1200" height="400" fill="url(#bg)" rx="10"/>
+<rect x="0.5" y="0.5" width="1199" height="399" fill="none" stroke="#CBD5E1" stroke-width="1" rx="10"/>
+<g transform="translate(752,46) scale(1.06)">
 <circle cx="222" cy="130" r="185" fill="url(#halo)"/>
 <line x1="78" y1="96" x2="150" y2="52" stroke="#A9BACE" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="84.4" stroke-dashoffset="84.4"><animate attributeName="stroke-dashoffset" from="84.4" to="0" dur="1.1s" begin="0.00s" fill="freeze"/></line>
 <line x1="78" y1="96" x2="150" y2="148" stroke="#A9BACE" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="88.8" stroke-dashoffset="88.8"><animate attributeName="stroke-dashoffset" from="88.8" to="0" dur="1.1s" begin="0.05s" fill="freeze"/></line>
@@ -55,27 +55,24 @@
 <circle cx="44" cy="150" r="3.4" fill="#0F172A" opacity="0"><animate attributeName="opacity" values="0;0.95" dur="0.5s" begin="0.50s" fill="freeze"/></circle>
 <circle cx="296" cy="240" r="7" fill="#475569" opacity="0.12"><animate attributeName="r" values="7;11;7" dur="3.8s" begin="3.10s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.12;0.03;0.12" dur="3.8s" begin="3.10s" repeatCount="indefinite"/></circle>
 <circle cx="296" cy="240" r="3.4" fill="#0F172A" opacity="0"><animate attributeName="opacity" values="0;0.95" dur="0.5s" begin="0.55s" fill="freeze"/></circle>
-<circle r="7" fill="#B45309" opacity="0.18"><animateMotion dur="1.9s" begin="1.00s" repeatCount="indefinite"><mpath href="#p0"/></animateMotion></circle>
-<circle r="3.6" fill="#B45309"><animateMotion dur="1.9s" begin="1.00s" repeatCount="indefinite"><mpath href="#p0"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" dur="1.9s" begin="1.00s" repeatCount="indefinite"/></circle>
-<circle r="7" fill="#0D7D72" opacity="0.18"><animateMotion dur="1.9s" begin="1.90s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
-<circle r="3.6" fill="#0D7D72"><animateMotion dur="1.9s" begin="1.90s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" dur="1.9s" begin="1.90s" repeatCount="indefinite"/></circle>
-<circle r="7" fill="#B45309" opacity="0.18"><animateMotion dur="1.9s" begin="2.70s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
-<circle r="3.6" fill="#B45309"><animateMotion dur="1.9s" begin="2.70s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" dur="1.9s" begin="2.70s" repeatCount="indefinite"/></circle>
-<circle r="7" fill="#0D7D72" opacity="0.18"><animateMotion dur="1.9s" begin="3.40s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
-<circle r="3.6" fill="#0D7D72"><animateMotion dur="1.9s" begin="3.40s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" dur="1.9s" begin="3.40s" repeatCount="indefinite"/></circle>
-<circle r="7" fill="#B45309" opacity="0.18"><animateMotion dur="1.9s" begin="4.10s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle>
-<circle r="3.6" fill="#B45309"><animateMotion dur="1.9s" begin="4.10s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" dur="1.9s" begin="4.10s" repeatCount="indefinite"/></circle>
-<circle r="7" fill="#0D7D72" opacity="0.18"><animateMotion dur="1.9s" begin="4.80s" repeatCount="indefinite"><mpath href="#p5"/></animateMotion></circle>
-<circle r="3.6" fill="#0D7D72"><animateMotion dur="1.9s" begin="4.80s" repeatCount="indefinite"><mpath href="#p5"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" dur="1.9s" begin="4.80s" repeatCount="indefinite"/></circle>
+<circle r="7" fill="#B45309" opacity="0"><set attributeName="opacity" to="0.18" begin="1.00s"/><animateMotion dur="1.9s" begin="1.00s" repeatCount="indefinite"><mpath href="#p0"/></animateMotion></circle>
+<circle r="3.6" fill="#B45309" opacity="0"><animateMotion dur="1.9s" begin="1.00s" repeatCount="indefinite"><mpath href="#p0"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" dur="1.9s" begin="1.00s" repeatCount="indefinite"/></circle>
+<circle r="7" fill="#0D7D72" opacity="0"><set attributeName="opacity" to="0.18" begin="1.90s"/><animateMotion dur="1.9s" begin="1.90s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+<circle r="3.6" fill="#0D7D72" opacity="0"><animateMotion dur="1.9s" begin="1.90s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" dur="1.9s" begin="1.90s" repeatCount="indefinite"/></circle>
+<circle r="7" fill="#B45309" opacity="0"><set attributeName="opacity" to="0.18" begin="2.70s"/><animateMotion dur="1.9s" begin="2.70s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+<circle r="3.6" fill="#B45309" opacity="0"><animateMotion dur="1.9s" begin="2.70s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" dur="1.9s" begin="2.70s" repeatCount="indefinite"/></circle>
+<circle r="7" fill="#0D7D72" opacity="0"><set attributeName="opacity" to="0.18" begin="3.40s"/><animateMotion dur="1.9s" begin="3.40s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
+<circle r="3.6" fill="#0D7D72" opacity="0"><animateMotion dur="1.9s" begin="3.40s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" dur="1.9s" begin="3.40s" repeatCount="indefinite"/></circle>
+<circle r="7" fill="#B45309" opacity="0"><set attributeName="opacity" to="0.18" begin="4.10s"/><animateMotion dur="1.9s" begin="4.10s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle>
+<circle r="3.6" fill="#B45309" opacity="0"><animateMotion dur="1.9s" begin="4.10s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" dur="1.9s" begin="4.10s" repeatCount="indefinite"/></circle>
+<circle r="7" fill="#0D7D72" opacity="0"><set attributeName="opacity" to="0.18" begin="4.80s"/><animateMotion dur="1.9s" begin="4.80s" repeatCount="indefinite"><mpath href="#p5"/></animateMotion></circle>
+<circle r="3.6" fill="#0D7D72" opacity="0"><animateMotion dur="1.9s" begin="4.80s" repeatCount="indefinite"><mpath href="#p5"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" dur="1.9s" begin="4.80s" repeatCount="indefinite"/></circle>
 </g>
-<g font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.9s" begin="0.5s" fill="freeze"/>
-<text x="500" y="128" fill="#0B1220" font-size="52" font-weight="700" letter-spacing="1.5">SIDDHARTH GAUR</text>
-<text x="500" y="176" fill="#475569" font-size="20" font-weight="500">AI / ML Engineer</text>
+<g font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif">
+<text x="61" y="142" fill="#0B1220" font-size="78" font-weight="700" letter-spacing="-1">Siddharth Gaur</text>
+<rect x="64" y="168" width="118" height="5" rx="2.5" fill="#B45309"><animate attributeName="width" from="0" to="118" dur="0.8s" begin="0.4s" fill="freeze"/></rect>
+<text x="64" y="228" fill="#0B1220" font-size="36" font-weight="500">I build AI systems,</text>
+<text x="64" y="274" fill="#0B1220" font-size="36" font-weight="500">then measure whether they work.</text>
+<text x="64" y="332" fill="#475569" font-size="26">AI / ML Engineer  ·  Mumbai or remote</text>
 </g>
-<rect x="500" y="146" width="0" height="2.5" fill="#B45309" rx="1.5"><animate attributeName="width" from="0" to="118" dur="0.8s" begin="1.1s" fill="freeze"/></rect>
-<g font-family="'SFMono-Regular',ui-monospace,'Cascadia Mono',Consolas,monospace" opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.9s" begin="1.3s" fill="freeze"/>
-<text x="500" y="218" font-size="15.5"><tspan fill="#0D7D72">graph neural networks</tspan><tspan fill="#64748B">  ·  </tspan><tspan fill="#0D7D72">llm agents</tspan><tspan fill="#64748B">  ·  </tspan><tspan fill="#0D7D72">retrieval systems</tspan></text>
-<text x="500" y="252" font-size="13.5" fill="#64748B">Mumbai / remote  ·  open to AI-ML roles</text>
-</g>
-<rect x="842" y="240" width="8" height="15" fill="#B45309" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" dur="1.1s" begin="2.2s" repeatCount="indefinite" keyTimes="0;0.45;0.5;0.95;1"/></rect>
 </svg>

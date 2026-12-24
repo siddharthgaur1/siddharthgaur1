@@ -53,19 +53,22 @@ EDGES = [
 PULSES = [(2, 0.0, "amber"), (6, 0.9, "teal"), (13, 1.7, "amber"),
           (14, 2.4, "teal"), (10, 3.1, "amber"), (17, 3.8, "teal")]
 
-W, H = 1200, 320
-
 FAM = "'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif"
 MONO = "'SFMono-Regular',ui-monospace,'Cascadia Mono',Consolas,monospace"
 
 
-def hero(p):
+TAGLINE = ("I build AI systems,", "then measure whether they work.")
+
+
+def hero(p, small=False):
+    # On a phone the wide header shrinks to a third, so it gets its own layout.
+    W, H = (800, 560) if small else (1200, 400)
     o = []
     a = o.append
     a('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" '
       'viewBox="0 0 %d %d" role="img" '
-      'aria-label="Siddharth Gaur, AI/ML Engineer. Graph neural networks, '
-      'LLM agents, retrieval systems. Mumbai or remote, open to AI-ML roles.">'
+      'aria-label="Siddharth Gaur, AI/ML Engineer. I build AI systems, then measure '
+      'whether they work. Mumbai or remote, open to AI/ML roles.">'
       % (W, H, W, H))
 
     a('<defs>')
@@ -87,7 +90,7 @@ def hero(p):
     a('<rect x="0.5" y="0.5" width="%d" height="%d" fill="none" stroke="%s" '
       'stroke-width="1" rx="10"/>' % (W - 1, H - 1, p["frame"]))
 
-    a('<g transform="translate(38,34)">')
+    a('<g transform="%s">' % ("translate(400,-6) scale(1.02)" if small else "translate(752,46) scale(1.06)"))
     a('<circle cx="222" cy="130" r="185" fill="url(#halo)"/>')
 
     # edges draw themselves in
@@ -117,10 +120,11 @@ def hero(p):
     for i, (ei, delay, colour) in enumerate(PULSES):
         c = p[colour]
         begin = 1.0 + delay
-        a('<circle r="7" fill="%s" opacity="0.18">'
+        a('<circle r="7" fill="%s" opacity="0">'
+          '<set attributeName="opacity" to="0.18" begin="%.2fs"/>'
           '<animateMotion dur="1.9s" begin="%.2fs" repeatCount="indefinite">'
-          '<mpath href="#p%d"/></animateMotion></circle>' % (c, begin, i))
-        a('<circle r="3.6" fill="%s">'
+          '<mpath href="#p%d"/></animateMotion></circle>' % (c, begin, begin, i))
+        a('<circle r="3.6" fill="%s" opacity="0">'
           '<animateMotion dur="1.9s" begin="%.2fs" repeatCount="indefinite">'
           '<mpath href="#p%d"/></animateMotion>'
           '<animate attributeName="opacity" values="0;1;1;0" dur="1.9s" begin="%.2fs" '
@@ -128,39 +132,19 @@ def hero(p):
     a('</g>')
 
     # --- type ------------------------------------------------------------
-    tx = 500
-    a('<g font-family="%s" opacity="0">'
-      '<animate attributeName="opacity" from="0" to="1" dur="0.9s" begin="0.5s" '
-      'fill="freeze"/>' % FAM)
-    a('<text x="%d" y="128" fill="%s" font-size="52" font-weight="700" '
-      'letter-spacing="1.5">SIDDHARTH GAUR</text>' % (tx, p["name"]))
-    a('<text x="%d" y="176" fill="%s" font-size="20" font-weight="500">'
-      'AI / ML Engineer</text>' % (tx, p["role"]))
+    x, name_y, name_size = (48, 318, 76) if small else (64, 142, 78)
+    a('<g font-family="%s">' % FAM)
+    a('<text x="%d" y="%d" fill="%s" font-size="%d" font-weight="700" letter-spacing="-1">'
+      'Siddharth Gaur</text>' % (x - 3, name_y, p["name"], name_size))
+    a('<rect x="%d" y="%d" width="118" height="5" rx="2.5" fill="%s">'
+      '<animate attributeName="width" from="0" to="118" dur="0.8s" begin="0.4s" fill="freeze"/></rect>'
+      % (x, name_y + 26, p["amber"]))
+    for i, line in enumerate(TAGLINE):
+        a('<text x="%d" y="%d" fill="%s" font-size="36" font-weight="500">%s</text>'
+          % (x, name_y + 86 + 46 * i, p["name"], line))
+    a('<text x="%d" y="%d" fill="%s" font-size="%d">AI / ML Engineer  ·  Mumbai or remote</text>'
+      % (x, name_y + 190, p["role"], 30 if small else 26))
     a('</g>')
-
-    a('<rect x="%d" y="146" width="0" height="2.5" fill="%s" rx="1.5">'
-      '<animate attributeName="width" from="0" to="118" dur="0.8s" begin="1.1s" '
-      'fill="freeze"/></rect>' % (tx, p["amber"]))
-
-    a('<g font-family="%s" opacity="0">'
-      '<animate attributeName="opacity" from="0" to="1" dur="0.9s" begin="1.3s" '
-      'fill="freeze"/>' % MONO)
-    a('<text x="%d" y="218" font-size="15.5">'
-      '<tspan fill="%s">graph neural networks</tspan>'
-      '<tspan fill="%s">  ·  </tspan>'
-      '<tspan fill="%s">llm agents</tspan>'
-      '<tspan fill="%s">  ·  </tspan>'
-      '<tspan fill="%s">retrieval systems</tspan></text>'
-      % (tx, p["teal"], p["meta"], p["teal"], p["meta"], p["teal"]))
-    a('<text x="%d" y="252" font-size="13.5" fill="%s">'
-      'Mumbai / remote  ·  open to AI-ML roles</text>' % (tx, p["meta"]))
-    a('</g>')
-
-    # one nod to the terminal identity this replaces
-    a('<rect x="%d" y="240" width="8" height="15" fill="%s" opacity="0">'
-      '<animate attributeName="opacity" values="0;0;1;1;0" dur="1.1s" begin="2.2s" '
-      'repeatCount="indefinite" keyTimes="0;0.45;0.5;0.95;1"/></rect>'
-      % (tx + 342, p["amber"]))
 
     a('</svg>')
     return "\n".join(o)
@@ -182,7 +166,7 @@ def rule(p):
         '</svg>' % (DW, DH, DW, DH, DW, p["track"], p["amber"], DW))
 
 
-for name, fn in (("hero", hero), ("rule", rule)):
+for name, fn in (("hero", hero), ("hero-phone", lambda p: hero(p, small=True)), ("rule", rule)):
     for suffix, palette in (("dark", DARK), ("light", LIGHT)):
         path = OUT / ("%s-%s.svg" % (name, suffix))
         path.write_text(fn(palette), encoding="utf-8")
@@ -231,7 +215,7 @@ def bars(p, rows, top=156, step=52, label_w=210):
             '<rect x="%d" y="%d" width="%.1f" height="32" rx="6" fill="%s">%s</rect>'
             % (44 + label_w, y, length, p[colour], grow(length, 0.3 + 0.15 * i)),
             '<text x="%d" y="%d" font-family="%s" font-size="25" font-weight="600" fill="%s">%s</text>'
-            % (44 + label_w + SCALE_W + 18, y + 25, FAM, p[colour], value),
+            % (44 + label_w + SCALE_W + 18, y + 25, FAM, p["name"], value),
         ]
     return out
 
@@ -282,18 +266,50 @@ def indic(p):
     length = 752 * 0.486
     body = [
         '<text x="44" y="246" font-family="%s" font-size="92" font-weight="700" fill="%s">48.6%%</text>' % (FAM, p["amber"]),
-        '<text x="372" y="204" font-family="%s" font-size="26" fill="%s">of orders: the first amount is</text>' % (FAM, p["name"]),
-        '<text x="372" y="240" font-family="%s" font-size="26" fill="%s">not the operative paragraph\'s</text>' % (FAM, p["name"]),
+        '<text x="372" y="204" font-family="%s" font-size="26" fill="%s">of orders name another amount</text>' % (FAM, p["name"]),
+        '<text x="372" y="240" font-family="%s" font-size="26" fill="%s">before the one that counts</text>' % (FAM, p["name"]),
         '<rect x="44" y="290" width="752" height="32" rx="6" fill="%s"/>' % p["track"],
         '<rect x="44" y="290" width="%.1f" height="32" rx="6" fill="%s">%s</rect>' % (length, p["amber"], grow(length, 0.3)),
     ]
     return card(p, "indic-reg-bench", "Can a model read Indian regulation?",
                 "indic-reg-bench: in 48.6% of comparable orders the first amount differs from the one in the "
                 "regex-located operative paragraph",
-                body, "11,957 SEBI orders listed. Open dataset.")
+                body, "567 of 1,166 comparable SEBI orders.")
 
 
-for name, fn in (("openeval", openeval), ("ml-platform", ml_platform), ("k8s-incident-bench", incident),
+def elliptic(p):
+    # mean illicit-F1 over 4 seeds, from the elliptic-gatv2-aml README
+    rows = [("Random Forest", 0.813, "0.81", "teal"), ("MLP", 0.448, "0.45", "amber"),
+            ("GCN", 0.234, "0.23", "amber"), ("my GATv2", 0.213, "0.21", "amber")]
+    return card(p, "elliptic-gatv2-aml", "My graph model lost to a Random Forest",
+                "elliptic-gatv2-aml: illicit-F1. Random Forest 0.81, MLP 0.45, GCN 0.23, my GATv2 0.21",
+                bars(p, rows), "Finding illicit Bitcoin payments, F1, 4 seeds.")
+
+
+def injection(p):
+    # the before/after table in the query-injection-bench README; bars are out of 100%
+    rows = [("no guard", 1.0, "100%", "amber"), ("my guard", 0.221, "22%", "amber"),
+            ("after the fix", 0.130, "13%", "teal")]
+    return card(p, "query-injection-bench", "I broke my own guard, then fixed it",
+                "query-injection-bench: attacks that got through. No guard 100%, my guard 22%, after the fix 13%",
+                bars(p, rows, top=164, step=62), "Attacks that got through my Cypher guard.")
+
+
+# --- link buttons ------------------------------------------------------
+def button(p, label, width):
+    return ('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="40" viewBox="0 0 %d 40" role="img" '
+            'aria-label="%s"><rect x="1" y="1" width="%d" height="38" rx="19" fill="%s" stroke="%s" '
+            'stroke-width="1.5"/><circle cx="22" cy="20" r="4" fill="%s"/><text x="36" y="25.5" font-family="%s" '
+            'font-size="16" font-weight="600" fill="%s">%s</text></svg>'
+            % (width, width, label, width - 2, p["bg0"], p["edge"], p["amber"], FAM, p["name"], label))
+
+
+for label, width in (("Portfolio", 124), ("LinkedIn", 120), ("Email", 98)):
+    for suffix, palette in (("dark", DARK), ("light", LIGHT)):
+        path = OUT / ("button-%s-%s.svg" % (label.lower(), suffix))
+        path.write_text(button(palette, label, width), encoding="utf-8")
+
+for name, fn in (("elliptic-gatv2-aml", elliptic), ("query-injection-bench", injection), ("openeval", openeval), ("ml-platform", ml_platform), ("k8s-incident-bench", incident),
                  ("indic-reg-bench", indic)):
     for suffix, palette in (("dark", DARK), ("light", LIGHT)):
         path = OUT / ("card-%s-%s.svg" % (name, suffix))
