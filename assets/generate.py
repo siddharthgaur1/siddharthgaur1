@@ -253,13 +253,13 @@ def ml_platform(p):
 
 def incident(p):
     # the table at the top of the k8s-incident-bench README
-    rows = [("rules script", 15 / 16, "15 of 16", "teal"), ("gemma3 4B", 4 / 16, "4 of 16", "amber"),
-            ("qwen2.5 7B", 1 / 6, "1 of 6", "amber"), ("llama3.2 3B", 0, "0 of 14", "amber"),
-            ("phi4-mini 3.8B", 0, "0 of 7", "amber")]
+    rows = [("rules script", 128 / 129, "128 of 129", "teal"), ("ministral-3 3B", 8 / 18, "8 of 18", "amber"),
+            ("qwen2.5 3B", 5 / 23, "5 of 23", "amber"), ("granite4 tiny", 3 / 27, "3 of 27", "amber"),
+            ("llama3.2 3B", 0, "0 of 14", "amber")]
     return card(p, "k8s-incident-bench", "Can a small LLM do on-call? Not yet.",
-                "k8s-incident-bench: root causes found. Rules script 15 of 16, gemma3 4B 4 of 16, "
-                "qwen2.5 7B 1 of 6, llama3.2 3B 0 of 14, phi4-mini 3.8B 0 of 7",
-                bars(p, rows, top=146, step=44), "Root causes found, real Kubernetes faults.")
+                "k8s-incident-bench: root causes found. Rules script 128 of 129, ministral-3 3B 8 of 18, "
+                "qwen2.5 3B 5 of 23, granite4 tiny 3 of 27, llama3.2 3B 0 of 14",
+                bars(p, rows, top=146, step=44), "Root causes found. 4 of the 8 models tested.")
 
 
 def indic(p):
