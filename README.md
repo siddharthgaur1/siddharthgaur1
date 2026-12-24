@@ -18,42 +18,35 @@ I build systems that have to be **right**, not just impressive — eval harnesse
 
 ## Start here
 
-<table>
-<tr>
-<td width="33%"><a href="https://github.com/siddharthgaur1/openeval"><img src="https://raw.githubusercontent.com/siddharthgaur1/openeval/master/docs/screenshots/eval-runs.png" alt="OpenEval"></a></td>
-<td width="33%"><a href="https://github.com/siddharthgaur1/ml-platform"><img src="https://raw.githubusercontent.com/siddharthgaur1/ml-platform/master/docs/demo/demo.gif" alt="Four model releases on Kubernetes: the healthy one is promoted, three broken ones are rolled back"></a></td>
-<td width="33%"><a href="https://github.com/siddharthgaur1/indic-reg-bench"><img src="https://raw.githubusercontent.com/siddharthgaur1/indic-reg-bench/master/docs/social-preview.png" alt="indic-reg-bench"></a></td>
-</tr>
-<tr valign="top">
-<td>
+<p align="center">
+  <a href="https://github.com/siddharthgaur1/openeval"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/siddharthgaur1/siddharthgaur1/main/assets/card-openeval-light.svg"><img src="https://raw.githubusercontent.com/siddharthgaur1/siddharthgaur1/main/assets/card-openeval-dark.svg" width="410" alt="OpenEval: trace every LLM call, score it with 24 evaluators, fail the build on a regression"></picture></a>
+  <a href="https://github.com/siddharthgaur1/ml-platform"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/siddharthgaur1/siddharthgaur1/main/assets/card-ml-platform-light.svg"><img src="https://raw.githubusercontent.com/siddharthgaur1/siddharthgaur1/main/assets/card-ml-platform-dark.svg" width="410" alt="ml-platform: a healthy model release is promoted, three broken ones are rolled back in 80 to 104 seconds"></picture></a>
+  <a href="https://github.com/siddharthgaur1/k8s-incident-bench"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/siddharthgaur1/siddharthgaur1/main/assets/card-k8s-incident-bench-light.svg"><img src="https://raw.githubusercontent.com/siddharthgaur1/siddharthgaur1/main/assets/card-k8s-incident-bench-dark.svg" width="410" alt="k8s-incident-bench: a rules script finds 15 of 16 root causes, gemma3 4B finds 4 of 16"></picture></a>
+  <a href="https://github.com/siddharthgaur1/indic-reg-bench"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/siddharthgaur1/siddharthgaur1/main/assets/card-indic-reg-bench-light.svg"><img src="https://raw.githubusercontent.com/siddharthgaur1/siddharthgaur1/main/assets/card-indic-reg-bench-dark.svg" width="410" alt="indic-reg-bench: an open benchmark on 11,957 SEBI enforcement orders"></picture></a>
+</p>
 
-**[OpenEval](https://github.com/siddharthgaur1/openeval)** · [live ▶](https://openeval-frontend.onrender.com)
-
-Self-hosted LangSmith alternative: tracing, 24 built-in evaluators and a CI regression gate from one `docker compose up`. [On Kubernetes](https://github.com/siddharthgaur1/openeval/tree/master/infra/k8s), KEDA scales the workers, and CI deploys it to a real cluster and asserts on the results.
-
-</td>
-<td>
-
-**[ml-platform](https://github.com/siddharthgaur1/ml-platform)**
-
-Releases a fraud model through Argo CD and a canary gated on errors, latency and score drift. In a [recorded CI run](https://github.com/siddharthgaur1/ml-platform/actions/runs/51132883346), a good model was promoted with 0 of 6,750 requests failed, and three broken ones were rolled back in 80–104 s.
-
-</td>
-<td>
-
-**[indic-reg-bench](https://github.com/siddharthgaur1/indic-reg-bench)**
-
-Open benchmark on 11,957 SEBI enforcement orders, plus a [HF dataset](https://huggingface.co/datasets/siddharthgaur/indic-reg-bench). Tasks a regex can't win — the first currency amount disagrees with the regex-located operative paragraph in 48.6% of comparable orders.
-
-</td>
-</tr>
-</table>
+- **[OpenEval](https://github.com/siddharthgaur1/openeval)** — a self-hosted LangSmith alternative. **[Try it live ▶](https://openeval-frontend.onrender.com)** or read how it [runs on Kubernetes](https://github.com/siddharthgaur1/openeval/tree/master/infra/k8s), where CI deploys it to a real cluster and checks the results.
+- **[ml-platform](https://github.com/siddharthgaur1/ml-platform)** — releases a fraud model through Argo CD and a canary gated on errors, latency and score drift. All four releases are in one [recorded CI run](https://github.com/siddharthgaur1/ml-platform/actions/runs/51132883346).
+- **[k8s-incident-bench](https://github.com/siddharthgaur1/k8s-incident-bench)** — breaks an app on a real cluster in 11 ways and asks for the root cause. Four small LLMs [lost to a rules script](https://github.com/siddharthgaur1/k8s-incident-bench/blob/main/writeup/four-small-llms-did-on-call.md).
+- **[indic-reg-bench](https://github.com/siddharthgaur1/indic-reg-bench)** — an open benchmark for Indian regulatory text, with a [dataset on Hugging Face](https://huggingface.co/datasets/siddharthgaur/indic-reg-bench). The gold labels are still to come, so it has no model scores yet.
 
 ## Open source
 
-**4 merged, 6 under review** in other people's projects — [MLflow](https://github.com/mlflow/mlflow/pull/25713) (a Windows checkout shipped a wheel with zero Python files), [Great Expectations](https://github.com/fivetran/great_expectations/pull/12168) [×2](https://github.com/fivetran/great_expectations/pull/12169) (undefined SQLite stddev, mypy coverage), [pdfplumber](https://github.com/jsvine/pdfplumber/pull/1386) (blank exception messages). Under review: a [`DenseGATv2Conv`](https://github.com/pyg-team/pytorch_geometric/pull/10755) layer for PyTorch Geometric, a [pdfplumber cache fix](https://github.com/jsvine/pdfplumber/pull/1397) (105 MB → 4.8 MB on a 65-page PDF), and [four more](https://github.com/pulls?q=is%3Apr+is%3Aopen+author%3Asiddharthgaur1+-user%3Asiddharthgaur1).
+**4 merged, 7 under review** in other people's projects.
 
-Plus bugs found by probing libraries I use, reported with a reproduction: [langgraph #8672](https://github.com/langchain-ai/langgraph/issues/8672), [chroma #7735](https://github.com/chroma-core/chroma/issues/7735).
+**Merged**
+
+- **MLflow**: [A Windows checkout shipped a wheel with zero Python files](https://github.com/mlflow/mlflow/pull/25713)
+- **Great Expectations**: [An undefined SQLite standard deviation raised an error](https://github.com/fivetran/great_expectations/pull/12168), and [type checks for a test suite](https://github.com/fivetran/great_expectations/pull/12169)
+- **pdfplumber**: [Blank exception messages](https://github.com/jsvine/pdfplumber/pull/1386)
+
+**Under review**
+
+- **pdfplumber**: [Memory left after `flush_cache()`: 105 MB → 4.8 MB on a 65-page PDF](https://github.com/jsvine/pdfplumber/pull/1397)
+- **PyTorch Geometric**: [A `DenseGATv2Conv` layer](https://github.com/pyg-team/pytorch_geometric/pull/10755) and [a `KeyError` in `separate()`](https://github.com/pyg-team/pytorch_geometric/pull/10759)
+- **Feast**: [A feature that is all null was reported as healthy](https://github.com/feast-dev/feast/pull/7459)
+
+[All open pull requests](https://github.com/pulls?q=is%3Apr+is%3Aopen+author%3Asiddharthgaur1+-user%3Asiddharthgaur1). I also report bugs with a reproduction: [langgraph #8672](https://github.com/langchain-ai/langgraph/issues/8672), [chroma #7735](https://github.com/chroma-core/chroma/issues/7735).
 
 ## Where I don't round up
 
@@ -68,8 +61,8 @@ Plus bugs found by probing libraries I use, reported with a reproduction: [langg
 |---|---|
 | **[DeepResearch](https://github.com/siddharthgaur1/deepresearch)** | Nine LangGraph agents plan, search in parallel, cross-check every claim against ≥2 sources and return a cited report. Crash-resumes on another worker; runs on Ollama for $0 |
 | **[llm-regressor](https://github.com/siddharthgaur1/llm-regressor)** | Regression testing for prompt and model changes; a reusable Action gates a PR in five lines. 100% branch coverage, ~2s, no API key |
-| **[querypilot-v2](https://github.com/siddharthgaur1/querypilot-v2)** | English → SQL with schema-aware RAG. Write-safety is `PRAGMA query_only` plus an authorizer at the DB layer, so an injection that beats every earlier check still can't write |
-| **[corpgraph-rag](https://github.com/siddharthgaur1/corpgraph-rag)** | Indian corporate network in Neo4j — GraphRAG question answering plus a GATv2 link predictor for relationships the filings don't state |
+| **[querypilot-v2](https://github.com/siddharthgaur1/querypilot-v2)** | English → SQL with schema-aware RAG, shown as the model writes it. Write-safety is `PRAGMA query_only` plus an authorizer at the DB layer, so an injection that beats every earlier check still can't write |
+| **[corpgraph-rag](https://github.com/siddharthgaur1/corpgraph-rag)** | Indian corporate network in Neo4j — GraphRAG question answering plus a GATv2 link predictor for relationships the filings don't state. Measured, not assumed: a local 7B model answers 18 of 40 test questions |
 | **[autonomous-data-scientist](https://github.com/siddharthgaur1/autonomous-data-scientist)** | A CSV and *"predict churn"* → 11 agents clean, tune, evaluate and report. Generated pandas runs through an AST whitelist into a locked-down subprocess |
 | **[causal-lens](https://github.com/siddharthgaur1/causal-lens)** | A/B testing (frequentist + Bayesian + CUPED), difference-in-differences, synthetic control, uplift modelling |
 | **[indian-markets-mcp](https://github.com/siddharthgaur1/indian-markets-mcp)** | MCP server, 8 tools, official sources only. Resolves the latest trading day against IST, so a UTC host doesn't report yesterday's close |
@@ -83,7 +76,10 @@ Plus bugs found by probing libraries I use, reported with a reproduction: [langg
 
 ## Stack
 
-`Python` · `PyTorch` · `PyTorch Geometric` · `LangGraph` · `scikit-learn` · `XGBoost` · `FastAPI` · `Neo4j` · `PostgreSQL` · `Redis` · `Kafka` · `ChromaDB` · `Docker` · `Kubernetes` · `Terraform` · `Argo CD` · `Prometheus` · `OpenTelemetry` · `GitHub Actions`
+**Models:** PyTorch · PyTorch Geometric · scikit-learn · XGBoost<br>
+**LLM systems:** LangGraph · Neo4j · ChromaDB · OpenTelemetry<br>
+**Services:** Python · FastAPI · PostgreSQL · Redis · Kafka<br>
+**Operations:** Docker · Kubernetes · Terraform · Argo CD · Prometheus · GitHub Actions
 
 <p align="center">
   <picture>
