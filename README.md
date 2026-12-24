@@ -1,20 +1,21 @@
 <p align="center">
   <a href="https://siddharth-gaur.netlify.app">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/siddharthgaur1/siddharthgaur1/main/assets/hero-dark.svg">
+      <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/siddharthgaur1/siddharthgaur1/main/assets/hero-phone-light.svg">
+      <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/siddharthgaur1/siddharthgaur1/main/assets/hero-phone-dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/siddharthgaur1/siddharthgaur1/main/assets/hero-light.svg">
-      <img src="https://raw.githubusercontent.com/siddharthgaur1/siddharthgaur1/main/assets/hero-dark.svg" alt="Siddharth Gaur — AI/ML Engineer. Graph neural networks, LLM agents, retrieval systems. Mumbai / remote." width="100%">
+      <img src="https://raw.githubusercontent.com/siddharthgaur1/siddharthgaur1/main/assets/hero-dark.svg" alt="Siddharth Gaur, AI/ML Engineer. I build AI systems, then measure whether they work. Mumbai or remote." width="100%">
     </picture>
   </a>
 </p>
 
 <p align="center">
-  <a href="https://siddharth-gaur.netlify.app"><img src="https://img.shields.io/badge/Portfolio-0B0F14?style=flat-square&logo=googlechrome&logoColor=FFB627&labelColor=0B0F14" alt="Portfolio"></a>
-  <a href="https://www.linkedin.com/in/siddharth-gaur-804924293/"><img src="https://img.shields.io/badge/LinkedIn-0B0F14?style=flat-square&logo=linkedin&logoColor=2DD4BF&labelColor=0B0F14" alt="LinkedIn"></a>
-  <a href="mailto:siddharthgaur200304@gmail.com"><img src="https://img.shields.io/badge/Email-0B0F14?style=flat-square&logo=gmail&logoColor=FFB627&labelColor=0B0F14" alt="Email"></a>
+  <a href="https://siddharth-gaur.netlify.app"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/siddharthgaur1/siddharthgaur1/main/assets/button-portfolio-light.svg"><img src="https://raw.githubusercontent.com/siddharthgaur1/siddharthgaur1/main/assets/button-portfolio-dark.svg" height="36" alt="Portfolio"></picture></a>
+  <a href="https://www.linkedin.com/in/siddharth-gaur-804924293/"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/siddharthgaur1/siddharthgaur1/main/assets/button-linkedin-light.svg"><img src="https://raw.githubusercontent.com/siddharthgaur1/siddharthgaur1/main/assets/button-linkedin-dark.svg" height="36" alt="LinkedIn"></picture></a>
+  <a href="mailto:siddharthgaur200304@gmail.com"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/siddharthgaur1/siddharthgaur1/main/assets/button-email-light.svg"><img src="https://raw.githubusercontent.com/siddharthgaur1/siddharthgaur1/main/assets/button-email-dark.svg" height="36" alt="Email"></picture></a>
 </p>
 
-I build systems that have to be **right**, not just impressive — eval harnesses, retrieval pipelines, graph models, and the guardrails around them. Every number here is reproducible from a clean clone; where one isn't, the repo says so.
+I work on evaluation, retrieval, graph models, and the guardrails around them. Every number here can be reproduced from a clean clone; where one can't, the repo says so.
 
 ## Start here
 
@@ -25,10 +26,18 @@ I build systems that have to be **right**, not just impressive — eval harnesse
   <a href="https://github.com/siddharthgaur1/indic-reg-bench"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/siddharthgaur1/siddharthgaur1/main/assets/card-indic-reg-bench-light.svg"><img src="https://raw.githubusercontent.com/siddharthgaur1/siddharthgaur1/main/assets/card-indic-reg-bench-dark.svg" width="410" alt="indic-reg-bench: an open benchmark on 11,957 SEBI enforcement orders"></picture></a>
 </p>
 
-- **[OpenEval](https://github.com/siddharthgaur1/openeval)** — a self-hosted LangSmith alternative. **[Try it live ▶](https://openeval-frontend.onrender.com)** or read how it [runs on Kubernetes](https://github.com/siddharthgaur1/openeval/tree/master/infra/k8s), where CI deploys it to a real cluster and checks the results.
-- **[ml-platform](https://github.com/siddharthgaur1/ml-platform)** — releases a fraud model through Argo CD and a canary gated on errors, latency and score drift. All four releases are in one [recorded CI run](https://github.com/siddharthgaur1/ml-platform/actions/runs/51132883346).
-- **[k8s-incident-bench](https://github.com/siddharthgaur1/k8s-incident-bench)** — breaks an app on a real cluster in 11 ways and asks for the root cause. Four small LLMs [lost to a rules script](https://github.com/siddharthgaur1/k8s-incident-bench/blob/main/writeup/four-small-llms-did-on-call.md).
-- **[indic-reg-bench](https://github.com/siddharthgaur1/indic-reg-bench)** — an open benchmark for Indian regulatory text, with a [dataset on Hugging Face](https://huggingface.co/datasets/siddharthgaur/indic-reg-bench). The gold labels are still to come, so it has no model scores yet.
+**Look closer:** [try OpenEval live ▶](https://openeval-frontend.onrender.com) · [watch four releases in one CI run](https://github.com/siddharthgaur1/ml-platform/actions/runs/51132883346) · [read how four small LLMs did on-call](https://github.com/siddharthgaur1/k8s-incident-bench/blob/main/writeup/four-small-llms-did-on-call.md) · [get the SEBI dataset](https://huggingface.co/datasets/siddharthgaur/indic-reg-bench)
+
+## When I was wrong
+
+I publish the results that went against me too.
+
+<p align="center">
+  <a href="https://github.com/siddharthgaur1/elliptic-gatv2-aml"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/siddharthgaur1/siddharthgaur1/main/assets/card-elliptic-gatv2-aml-light.svg"><img src="https://raw.githubusercontent.com/siddharthgaur1/siddharthgaur1/main/assets/card-elliptic-gatv2-aml-dark.svg" width="410" alt="elliptic-gatv2-aml: Random Forest scores 0.81 illicit-F1, my GATv2 0.21"></picture></a>
+  <a href="https://github.com/siddharthgaur1/query-injection-bench"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/siddharthgaur1/siddharthgaur1/main/assets/card-query-injection-bench-light.svg"><img src="https://raw.githubusercontent.com/siddharthgaur1/siddharthgaur1/main/assets/card-query-injection-bench-dark.svg" width="410" alt="query-injection-bench: 22% of attacks got past my guard, 13% after the fix"></picture></a>
+</p>
+
+**[recruit-voice-agent](https://github.com/siddharthgaur1/recruit-voice-agent)** — the results doc separates fill rate from accuracy, names the latency target it **missed**, and labels every unrun measurement as unrun.
 
 ## Open source
 
@@ -47,12 +56,6 @@ I build systems that have to be **right**, not just impressive — eval harnesse
 - **Feast**: [A feature that is all null was reported as healthy](https://github.com/feast-dev/feast/pull/7459)
 
 [All open pull requests](https://github.com/pulls?q=is%3Apr+is%3Aopen+author%3Asiddharthgaur1+-user%3Asiddharthgaur1). I also report bugs with a reproduction: [langgraph #8672](https://github.com/langchain-ai/langgraph/issues/8672), [chroma #7735](https://github.com/chroma-core/chroma/issues/7735).
-
-## Where I don't round up
-
-- **[elliptic-gatv2-aml](https://github.com/siddharthgaur1/elliptic-gatv2-aml)** — a published negative result: Random Forest (0.813 ± 0.005 illicit-F1 over 4 seeds) beats my GATv2 (0.213 ± 0.016) on every seed. The finding *is* that the fancy model lost.
-- **[query-injection-bench](https://github.com/siddharthgaur1/query-injection-bench)** — a 226-case benchmark, 178 of them attacks, that found a critical read-only bypass in my *own* Cypher guard, then measured the fix.
-- **[recruit-voice-agent](https://github.com/siddharthgaur1/recruit-voice-agent)** — the results doc separates fill rate from accuracy, names the latency target it **missed**, and labels every unrun measurement as unrun.
 
 <details>
 <summary><b>10 more projects</b> — research agents, eval tooling, RAG, knowledge graphs, causal inference, MCP</summary>

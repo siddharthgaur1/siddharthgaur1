@@ -5,9 +5,9 @@
 <text x="68" y="76" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="38" font-weight="700" fill="#F1F5F9">indic-reg-bench</text>
 <text x="68" y="112" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" fill="#94A3B8">Can a model read Indian regulation?</text>
 <text x="44" y="246" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="92" font-weight="700" fill="#FFB627">48.6%</text>
-<text x="372" y="204" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="26" fill="#F1F5F9">of orders: the first amount is</text>
-<text x="372" y="240" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="26" fill="#F1F5F9">not the operative paragraph's</text>
+<text x="372" y="204" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="26" fill="#F1F5F9">of orders name another amount</text>
+<text x="372" y="240" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="26" fill="#F1F5F9">before the one that counts</text>
 <rect x="44" y="290" width="752" height="32" rx="6" fill="#1A2438"/>
 <rect x="44" y="290" width="365.5" height="32" rx="6" fill="#FFB627"><animate attributeName="width" from="0" to="365.5" dur="0.9s" begin="0.30s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.7 0.2 1"/></rect>
-<text x="44" y="404" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="24" fill="#94A3B8">11,957 SEBI orders listed. Open dataset.</text>
+<text x="44" y="404" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="24" fill="#94A3B8">567 of 1,166 comparable SEBI orders.</text>
 </svg>
