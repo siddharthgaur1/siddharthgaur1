@@ -1,19 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="440" viewBox="0 0 840 440" role="img" aria-label="OpenEval: trace every LLM call, score it with 24 evaluators, and fail the build on a regression">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#080C14"/><stop offset="100%" stop-color="#05080E"/></linearGradient></defs>
-<rect x="1" y="1" width="838" height="438" rx="18" fill="url(#bg)" stroke="#22304A" stroke-width="2"/>
-<rect x="44" y="44" width="6" height="70" rx="3" fill="#FFB627"/>
-<text x="68" y="76" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="38" font-weight="700" fill="#F1F5F9">OpenEval</text>
-<text x="68" y="112" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" fill="#94A3B8">Self-hosted evaluation for LLM apps</text>
-<rect x="44" y="172" width="232" height="150" rx="14" fill="#1A2438"/>
-<text x="160" y="240" text-anchor="middle" font-family="'SFMono-Regular',ui-monospace,'Cascadia Mono',Consolas,monospace" font-size="36" font-weight="700" fill="#2DD4BF">trace</text>
-<text x="160" y="284" text-anchor="middle" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" fill="#F1F5F9">every LLM call</text>
-<rect x="304" y="172" width="232" height="150" rx="14" fill="#1A2438"/>
-<text x="420" y="240" text-anchor="middle" font-family="'SFMono-Regular',ui-monospace,'Cascadia Mono',Consolas,monospace" font-size="36" font-weight="700" fill="#2DD4BF">score</text>
-<text x="420" y="284" text-anchor="middle" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" fill="#F1F5F9">24 evaluators</text>
-<path d="M285 239 l10 8 l-10 8" fill="none" stroke="#94A3B8" stroke-width="3.5" stroke-linecap="round"/>
-<rect x="564" y="172" width="232" height="150" rx="14" fill="#1A2438"/>
-<text x="680" y="240" text-anchor="middle" font-family="'SFMono-Regular',ui-monospace,'Cascadia Mono',Consolas,monospace" font-size="36" font-weight="700" fill="#FFB627">gate</text>
-<text x="680" y="284" text-anchor="middle" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" fill="#F1F5F9">fail the build</text>
-<path d="M545 239 l10 8 l-10 8" fill="none" stroke="#94A3B8" stroke-width="3.5" stroke-linecap="round"/>
-<text x="44" y="404" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="24" fill="#94A3B8">One docker compose up, or Kubernetes. Live demo.</text>
+<rect x="1" y="1" width="838" height="438" rx="18" fill="#07090C" stroke="#1E2A2B" stroke-width="2"/>
+<text x="44" y="76" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="40" font-weight="600" fill="#EEF2F0">OpenEval</text>
+<text x="44" y="114" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" fill="#94A3A0">Self-hosted evaluation for LLM apps</text>
+<rect x="44" y="172" width="232" height="150" rx="14" fill="#141C1F"/>
+<text x="160" y="240" text-anchor="middle" font-family="'SFMono-Regular',ui-monospace,'Cascadia Mono',Consolas,monospace" font-size="36" font-weight="700" fill="#5EEAD4">trace</text>
+<text x="160" y="284" text-anchor="middle" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" fill="#EEF2F0">every LLM call</text>
+<rect x="304" y="172" width="232" height="150" rx="14" fill="#141C1F"/>
+<text x="420" y="240" text-anchor="middle" font-family="'SFMono-Regular',ui-monospace,'Cascadia Mono',Consolas,monospace" font-size="36" font-weight="700" fill="#5EEAD4">score</text>
+<text x="420" y="284" text-anchor="middle" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" fill="#EEF2F0">24 evaluators</text>
+<path d="M285 239 l10 8 l-10 8" fill="none" stroke="#94A3A0" stroke-width="3.5" stroke-linecap="round"/>
+<rect x="564" y="172" width="232" height="150" rx="14" fill="#141C1F"/>
+<text x="680" y="240" text-anchor="middle" font-family="'SFMono-Regular',ui-monospace,'Cascadia Mono',Consolas,monospace" font-size="36" font-weight="700" fill="#FBBF24">gate</text>
+<text x="680" y="284" text-anchor="middle" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" fill="#EEF2F0">fail the build</text>
+<path d="M545 239 l10 8 l-10 8" fill="none" stroke="#94A3A0" stroke-width="3.5" stroke-linecap="round"/>
+<text x="44" y="404" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="24" fill="#94A3A0">One docker compose up, or Kubernetes. Live demo.</text>
 </svg>

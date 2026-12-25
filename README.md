@@ -23,10 +23,10 @@ I work on evaluation, retrieval, graph models, and the guardrails around them. E
   <a href="https://github.com/siddharthgaur1/openeval"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/siddharthgaur1/siddharthgaur1/main/assets/card-openeval-light.svg"><img src="https://raw.githubusercontent.com/siddharthgaur1/siddharthgaur1/main/assets/card-openeval-dark.svg" width="410" alt="OpenEval: trace every LLM call, score it with 24 evaluators, fail the build on a regression"></picture></a>
   <a href="https://github.com/siddharthgaur1/ml-platform"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/siddharthgaur1/siddharthgaur1/main/assets/card-ml-platform-light.svg"><img src="https://raw.githubusercontent.com/siddharthgaur1/siddharthgaur1/main/assets/card-ml-platform-dark.svg" width="410" alt="ml-platform: a healthy model release is promoted, three broken ones are rolled back in 80 to 104 seconds"></picture></a>
   <a href="https://github.com/siddharthgaur1/k8s-incident-bench"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/siddharthgaur1/siddharthgaur1/main/assets/card-k8s-incident-bench-light.svg"><img src="https://raw.githubusercontent.com/siddharthgaur1/siddharthgaur1/main/assets/card-k8s-incident-bench-dark.svg" width="410" alt="k8s-incident-bench: a rules script finds 128 of 129 root causes, the best of eight small models finds 8 of 18"></picture></a>
-  <a href="https://github.com/siddharthgaur1/indic-reg-bench"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/siddharthgaur1/siddharthgaur1/main/assets/card-indic-reg-bench-light.svg"><img src="https://raw.githubusercontent.com/siddharthgaur1/siddharthgaur1/main/assets/card-indic-reg-bench-dark.svg" width="410" alt="indic-reg-bench: an open benchmark on 11,957 SEBI enforcement orders"></picture></a>
+  <a href="https://github.com/siddharthgaur1/crash-resume-bench"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/siddharthgaur1/siddharthgaur1/main/assets/card-crash-resume-bench-light.svg"><img src="https://raw.githubusercontent.com/siddharthgaur1/siddharthgaur1/main/assets/card-crash-resume-bench-dark.svg" width="410" alt="crash-resume-bench: killed right after a payment and resumed, all eight agent setups paid twice; a business idempotency key stopped every repeat"></picture></a>
 </p>
 
-**Look closer:** [try OpenEval live ▶](https://openeval-frontend.onrender.com) · [watch four releases in one CI run](https://github.com/siddharthgaur1/ml-platform/actions/runs/51132883346) · [read how four small LLMs did on-call](https://github.com/siddharthgaur1/k8s-incident-bench/blob/main/writeup/four-small-llms-did-on-call.md) · [get the SEBI dataset](https://huggingface.co/datasets/siddharthgaur/indic-reg-bench)
+**Look closer:** [try OpenEval live](https://openeval-frontend.onrender.com) · [watch four releases in one CI run](https://github.com/siddharthgaur1/ml-platform/actions/runs/51132883346) · [read how four small LLMs did on-call](https://github.com/siddharthgaur1/k8s-incident-bench/blob/main/writeup/four-small-llms-did-on-call.md) · [get the SEBI dataset](https://huggingface.co/datasets/siddharthgaur/indic-reg-bench)
 
 ## When I was wrong
 
@@ -37,7 +37,7 @@ I publish the results that went against me too.
   <a href="https://github.com/siddharthgaur1/query-injection-bench"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/siddharthgaur1/siddharthgaur1/main/assets/card-query-injection-bench-light.svg"><img src="https://raw.githubusercontent.com/siddharthgaur1/siddharthgaur1/main/assets/card-query-injection-bench-dark.svg" width="410" alt="query-injection-bench: 22% of attacks got past my guard, 13% after the fix"></picture></a>
 </p>
 
-**[recruit-voice-agent](https://github.com/siddharthgaur1/recruit-voice-agent)** — the results doc separates fill rate from accuracy, names the latency target it **missed**, and labels every unrun measurement as unrun.
+**[recruit-voice-agent](https://github.com/siddharthgaur1/recruit-voice-agent)**: the results doc separates fill rate from accuracy, names the latency target it **missed**, and labels every unrun measurement as unrun.
 
 ## Open source
 
@@ -58,10 +58,11 @@ I publish the results that went against me too.
 [All open pull requests](https://github.com/pulls?q=is%3Apr+is%3Aopen+author%3Asiddharthgaur1+-user%3Asiddharthgaur1). I also report bugs with a reproduction: [langgraph #8672](https://github.com/langchain-ai/langgraph/issues/8672), [chroma #7735](https://github.com/chroma-core/chroma/issues/7735).
 
 <details>
-<summary><b>10 more projects</b> — research agents, eval tooling, RAG, knowledge graphs, causal inference, MCP</summary>
+<summary><b>11 more projects</b> — a regulatory benchmark, research agents, eval tooling, RAG, knowledge graphs, causal inference, MCP</summary>
 
 | Project | What it does |
 |---|---|
+| **[indic-reg-bench](https://github.com/siddharthgaur1/indic-reg-bench)** | An open benchmark on 11,957 SEBI enforcement orders. In 48.6% of comparable orders, the first amount is not the one that counts. No gold labels yet, so no scores yet |
 | **[DeepResearch](https://github.com/siddharthgaur1/deepresearch)** | Nine LangGraph agents plan, search in parallel, cross-check every claim against ≥2 sources and return a cited report. Crash-resumes on another worker; runs on Ollama for $0 |
 | **[llm-regressor](https://github.com/siddharthgaur1/llm-regressor)** | Regression testing for prompt and model changes; a reusable Action gates a PR in five lines. 100% branch coverage, ~2s, no API key |
 | **[querypilot-v2](https://github.com/siddharthgaur1/querypilot-v2)** | English → SQL with schema-aware RAG, shown as the model writes it. Write-safety is `PRAGMA query_only` plus an authorizer at the DB layer, so an injection that beats every earlier check still can't write |

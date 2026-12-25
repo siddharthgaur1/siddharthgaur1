@@ -1,28 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="440" viewBox="0 0 840 440" role="img" aria-label="k8s-incident-bench: root causes found. Rules script 128 of 129, ministral-3 3B 8 of 18, qwen2.5 3B 5 of 23, granite4 tiny 3 of 27, llama3.2 3B 0 of 14">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#080C14"/><stop offset="100%" stop-color="#05080E"/></linearGradient></defs>
-<rect x="1" y="1" width="838" height="438" rx="18" fill="url(#bg)" stroke="#22304A" stroke-width="2"/>
-<rect x="44" y="44" width="6" height="70" rx="3" fill="#FFB627"/>
-<text x="68" y="76" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="38" font-weight="700" fill="#F1F5F9">k8s-incident-bench</text>
-<text x="68" y="112" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" fill="#94A3B8">Can a small LLM do on-call? Not yet.</text>
-<text x="44" y="171" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" fill="#F1F5F9">rules script</text>
-<rect x="254" y="146" width="310" height="32" rx="6" fill="#1A2438"/>
-<rect x="254" y="146" width="307.6" height="32" rx="6" fill="#2DD4BF"><animate attributeName="width" from="0" to="307.6" dur="0.9s" begin="0.30s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.7 0.2 1"/></rect>
-<text x="582" y="171" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" font-weight="600" fill="#F1F5F9">128 of 129</text>
-<text x="44" y="215" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" fill="#F1F5F9">ministral-3 3B</text>
-<rect x="254" y="190" width="310" height="32" rx="6" fill="#1A2438"/>
-<rect x="254" y="190" width="137.8" height="32" rx="6" fill="#FFB627"><animate attributeName="width" from="0" to="137.8" dur="0.9s" begin="0.45s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.7 0.2 1"/></rect>
-<text x="582" y="215" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" font-weight="600" fill="#F1F5F9">8 of 18</text>
-<text x="44" y="259" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" fill="#F1F5F9">qwen2.5 3B</text>
-<rect x="254" y="234" width="310" height="32" rx="6" fill="#1A2438"/>
-<rect x="254" y="234" width="67.4" height="32" rx="6" fill="#FFB627"><animate attributeName="width" from="0" to="67.4" dur="0.9s" begin="0.60s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.7 0.2 1"/></rect>
-<text x="582" y="259" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" font-weight="600" fill="#F1F5F9">5 of 23</text>
-<text x="44" y="303" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" fill="#F1F5F9">granite4 tiny</text>
-<rect x="254" y="278" width="310" height="32" rx="6" fill="#1A2438"/>
-<rect x="254" y="278" width="34.4" height="32" rx="6" fill="#FFB627"><animate attributeName="width" from="0" to="34.4" dur="0.9s" begin="0.75s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.7 0.2 1"/></rect>
-<text x="582" y="303" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" font-weight="600" fill="#F1F5F9">3 of 27</text>
-<text x="44" y="347" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" fill="#F1F5F9">llama3.2 3B</text>
-<rect x="254" y="322" width="310" height="32" rx="6" fill="#1A2438"/>
-<rect x="254" y="322" width="4.0" height="32" rx="6" fill="#FFB627"><animate attributeName="width" from="0" to="4.0" dur="0.9s" begin="0.90s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.7 0.2 1"/></rect>
-<text x="582" y="347" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" font-weight="600" fill="#F1F5F9">0 of 14</text>
-<text x="44" y="404" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="24" fill="#94A3B8">Root causes found. 4 of the 8 models tested.</text>
+<rect x="1" y="1" width="838" height="438" rx="18" fill="#07090C" stroke="#1E2A2B" stroke-width="2"/>
+<text x="44" y="76" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="40" font-weight="600" fill="#EEF2F0">k8s-incident-bench</text>
+<text x="44" y="114" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" fill="#94A3A0">Can a small LLM do on-call? Not yet.</text>
+<text x="44" y="171" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" fill="#EEF2F0">rules script</text>
+<rect x="254" y="146" width="290" height="32" rx="6" fill="#141C1F"/>
+<rect x="254" y="146" width="287.8" height="32" rx="6" fill="#5EEAD4"><animate attributeName="width" from="0" to="287.8" dur="0.9s" begin="0.30s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.7 0.2 1"/></rect>
+<text x="562" y="171" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" font-weight="600" fill="#EEF2F0">128 of 129</text>
+<text x="44" y="215" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" fill="#EEF2F0">ministral-3 3B</text>
+<rect x="254" y="190" width="290" height="32" rx="6" fill="#141C1F"/>
+<rect x="254" y="190" width="128.9" height="32" rx="6" fill="#4F6361"><animate attributeName="width" from="0" to="128.9" dur="0.9s" begin="0.45s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.7 0.2 1"/></rect>
+<text x="562" y="215" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" font-weight="600" fill="#EEF2F0">8 of 18</text>
+<text x="44" y="259" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" fill="#EEF2F0">qwen2.5 3B</text>
+<rect x="254" y="234" width="290" height="32" rx="6" fill="#141C1F"/>
+<rect x="254" y="234" width="63.0" height="32" rx="6" fill="#4F6361"><animate attributeName="width" from="0" to="63.0" dur="0.9s" begin="0.60s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.7 0.2 1"/></rect>
+<text x="562" y="259" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" font-weight="600" fill="#EEF2F0">5 of 23</text>
+<text x="44" y="303" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" fill="#EEF2F0">granite4 tiny</text>
+<rect x="254" y="278" width="290" height="32" rx="6" fill="#141C1F"/>
+<rect x="254" y="278" width="32.2" height="32" rx="6" fill="#4F6361"><animate attributeName="width" from="0" to="32.2" dur="0.9s" begin="0.75s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.7 0.2 1"/></rect>
+<text x="562" y="303" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" font-weight="600" fill="#EEF2F0">3 of 27</text>
+<text x="44" y="347" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" fill="#EEF2F0">llama3.2 3B</text>
+<rect x="254" y="322" width="290" height="32" rx="6" fill="#141C1F"/>
+<rect x="254" y="322" width="4.0" height="32" rx="6" fill="#4F6361"><animate attributeName="width" from="0" to="4.0" dur="0.9s" begin="0.90s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.7 0.2 1"/></rect>
+<text x="562" y="347" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" font-weight="600" fill="#EEF2F0">0 of 14</text>
+<text x="44" y="404" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="24" fill="#94A3A0">Root causes found. 4 of the 8 models tested.</text>
 </svg>

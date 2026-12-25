@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="440" viewBox="0 0 840 440" role="img" aria-label="crash-resume-bench: setups that repeated a side effect, by crash point. After the call 8 of 8, next step 5 of 8, before the call 3 of 8, with a business idempotency key 0 of 8">
+<rect x="1" y="1" width="838" height="438" rx="18" fill="#F3F7F6" stroke="#C9D6D3" stroke-width="2"/>
+<text x="44" y="76" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="40" font-weight="600" fill="#0B1413">crash-resume-bench</text>
+<text x="44" y="114" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" fill="#4A5B58">Kill an agent, resume it: does it pay twice?</text>
+<text x="44" y="181" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" fill="#0B1413">After the call</text>
+<rect x="294" y="156" width="290" height="32" rx="6" fill="#DFE8E6"/>
+<rect x="294" y="156" width="290.0" height="32" rx="6" fill="#B45309"><animate attributeName="width" from="0" to="290.0" dur="0.9s" begin="0.30s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.7 0.2 1"/></rect>
+<text x="602" y="181" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" font-weight="600" fill="#0B1413">8 of 8 setups</text>
+<text x="44" y="233" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" fill="#0B1413">Next step</text>
+<rect x="294" y="208" width="290" height="32" rx="6" fill="#DFE8E6"/>
+<rect x="294" y="208" width="181.2" height="32" rx="6" fill="#93A8A4"><animate attributeName="width" from="0" to="181.2" dur="0.9s" begin="0.45s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.7 0.2 1"/></rect>
+<text x="602" y="233" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" font-weight="600" fill="#0B1413">5 of 8</text>
+<text x="44" y="285" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" fill="#0B1413">Before the call</text>
+<rect x="294" y="260" width="290" height="32" rx="6" fill="#DFE8E6"/>
+<rect x="294" y="260" width="108.8" height="32" rx="6" fill="#93A8A4"><animate attributeName="width" from="0" to="108.8" dur="0.9s" begin="0.60s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.7 0.2 1"/></rect>
+<text x="602" y="285" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" font-weight="600" fill="#0B1413">3 of 8</text>
+<text x="44" y="337" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" fill="#0B1413">With a business key</text>
+<rect x="294" y="312" width="290" height="32" rx="6" fill="#DFE8E6"/>
+<rect x="294" y="312" width="4.0" height="32" rx="6" fill="#0D7D72"><animate attributeName="width" from="0" to="4.0" dur="0.9s" begin="0.75s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.7 0.2 1"/></rect>
+<text x="602" y="337" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="25" font-weight="600" fill="#0B1413">0 of 8</text>
+<text x="44" y="404" font-family="'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="24" fill="#4A5B58">Agent setups that repeated a side effect. 20 runs each.</text>
+</svg>
