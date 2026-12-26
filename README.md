@@ -41,10 +41,11 @@ I publish the results that went against me too.
 
 ## Open source
 
-**4 merged, 7 under review** in other people's projects.
+**6 merged, 8 under review** in other people's projects.
 
 **Merged**
 
+- **Feast**: A feature that is all null was reported as healthy, fixed for [DuckDB](https://github.com/feast-dev/feast/pull/7459) and [Postgres](https://github.com/feast-dev/feast/pull/7466)
 - **MLflow**: [A Windows checkout shipped a wheel with zero Python files](https://github.com/mlflow/mlflow/pull/25713)
 - **Great Expectations**: [An undefined SQLite standard deviation raised an error](https://github.com/fivetran/great_expectations/pull/12168), and [type checks for a test suite](https://github.com/fivetran/great_expectations/pull/12169)
 - **pdfplumber**: [Blank exception messages](https://github.com/jsvine/pdfplumber/pull/1386)
@@ -53,7 +54,7 @@ I publish the results that went against me too.
 
 - **pdfplumber**: [Memory left after `flush_cache()`: 105 MB → 4.8 MB on a 65-page PDF](https://github.com/jsvine/pdfplumber/pull/1397)
 - **PyTorch Geometric**: [A `DenseGATv2Conv` layer](https://github.com/pyg-team/pytorch_geometric/pull/10755) and [a `KeyError` in `separate()`](https://github.com/pyg-team/pytorch_geometric/pull/10759)
-- **Feast**: [A feature that is all null was reported as healthy](https://github.com/feast-dev/feast/pull/7459)
+- **Feast**: [The same null-rate bug in Snowflake, BigQuery, Redshift and Oracle](https://github.com/feast-dev/feast/pull/7504), and [histograms that dropped the highest values](https://github.com/feast-dev/feast/pull/7505)
 
 [All open pull requests](https://github.com/pulls?q=is%3Apr+is%3Aopen+author%3Asiddharthgaur1+-user%3Asiddharthgaur1). I also report bugs with a reproduction: [langgraph #8672](https://github.com/langchain-ai/langgraph/issues/8672), [chroma #7735](https://github.com/chroma-core/chroma/issues/7735).
 
@@ -93,7 +94,7 @@ I publish the results that went against me too.
 </p>
 
 <p align="center">
-  <b>Open to AI/ML roles — Mumbai or remote.</b><br>
+  <b>Project Analyst at EY. Always happy to talk about AI engineering.</b><br>
   <a href="mailto:siddharthgaur200304@gmail.com">siddharthgaur200304@gmail.com</a> ·
   <a href="https://www.linkedin.com/in/siddharth-gaur-804924293/">LinkedIn</a> ·
   <a href="https://siddharth-gaur.netlify.app">Portfolio</a>
